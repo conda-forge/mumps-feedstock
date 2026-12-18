@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   version: "5.8.2"
-  build_num: 1
+  build_num: 2
 
 recipe:
   name: mumps
@@ -24,6 +24,14 @@ outputs:
     build:
       skip: win
       script: build-headers
+      # The headers are identical for every variant. These keys are only here
+      # so conda-smithy keeps splitting CI jobs by mpi and scotch_intsize: it
+      # only splits on keys used by every output, so without them each platform
+      # gets a single job that builds all six variants in series.
+      # Because the keys still give mumps-include a different hash per variant,
+      # mumps-seq and mumps-mpi must pin it by version (x.x.x), not exact=True,
+      # or the two cannot be installed together.
+      # See https://github.com/conda-forge/mumps-feedstock/issues/144
       variant:
         use_keys:
           - mpi
@@ -100,7 +108,7 @@ outputs:
       run:
         - if: not win
           then:
-            - ${{ pin_subpackage('mumps-include', exact=True) }}
+            - ${{ pin_subpackage('mumps-include', upper_bound='x.x.x') }}
       run_exports:
         - ${{ pin_subpackage('mumps-seq', upper_bound='x.x.x') }}
       run_constraints:
@@ -297,7 +305,7 @@ outputs:
         - scalapack
         - libscotch
       run:
-        - ${{ pin_subpackage('mumps-include', exact=True) }}
+        - ${{ pin_subpackage('mumps-include', upper_bound='x.x.x') }}
       run_exports:
         - ${{ pin_subpackage('mumps-mpi', upper_bound='x.x.x') }}
       run_constraints:
