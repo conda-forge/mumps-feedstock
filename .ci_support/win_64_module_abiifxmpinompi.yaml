@@ -12,10 +12,18 @@ fortran_compiler:
 - ifx
 fortran_compiler_version:
 - 2025.*
+impi_devel:
+- 2021.19.0
 libblas:
 - 3.9.* *mkl
 liblapack:
 - 3.9.* *mkl
+libptscotch:
+- 7.0.18
+libscotch:
+- 7.0.18
+metis:
+- 5.1.0
 mkl_devel:
 - '2026'
 module_abi:

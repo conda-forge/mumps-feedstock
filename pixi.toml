@@ -5,7 +5,7 @@
 
 [workspace]
 name = "mumps-feedstock"
-version = "2026.12.2"  # conda-smithy version used to generate this file
+version = "2026.12.21"  # conda-smithy version used to generate this file
 description = "Pixi configuration for conda-forge/mumps-feedstock"
 authors = ["@conda-forge/mumps"]
 channels = ["conda-forge"]
@@ -308,24 +308,33 @@ description = "Debug mumps-feedstock with variant osx_arm64_mpiopenmpiscotch_int
 [feature.build.tasks."inspect-osx_arm64_mpiopenmpiscotch_intsize64"]
 cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/osx_arm64_mpiopenmpiscotch_intsize64.yaml"
 description = "List contents of mumps-feedstock packages built for variant osx_arm64_mpiopenmpiscotch_intsize64"
-[feature.build.tasks."build-win_64_module_abiflang"]
-cmd = "rattler-build build --recipe recipe -m .ci_support/win_64_module_abiflang.yaml --target-platform win-64"
-description = "Build mumps-feedstock with variant win_64_module_abiflang directly (without setup scripts)"
-[feature.build.tasks."debug-win_64_module_abiflang"]
-cmd = "rattler-build debug setup --recipe recipe -m .ci_support/win_64_module_abiflang.yaml --target-platform win-64"
-description = "Debug mumps-feedstock with variant win_64_module_abiflang directly (without setup scripts)"
-[feature.build.tasks."inspect-win_64_module_abiflang"]
-cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/win_64_module_abiflang.yaml"
-description = "List contents of mumps-feedstock packages built for variant win_64_module_abiflang"
-[feature.build.tasks."build-win_64_module_abiifx"]
-cmd = "rattler-build build --recipe recipe -m .ci_support/win_64_module_abiifx.yaml --target-platform win-64"
-description = "Build mumps-feedstock with variant win_64_module_abiifx directly (without setup scripts)"
-[feature.build.tasks."debug-win_64_module_abiifx"]
-cmd = "rattler-build debug setup --recipe recipe -m .ci_support/win_64_module_abiifx.yaml --target-platform win-64"
-description = "Debug mumps-feedstock with variant win_64_module_abiifx directly (without setup scripts)"
-[feature.build.tasks."inspect-win_64_module_abiifx"]
-cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/win_64_module_abiifx.yaml"
-description = "List contents of mumps-feedstock packages built for variant win_64_module_abiifx"
+[feature.build.tasks."build-win_64_module_abiflangmpinompi"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/win_64_module_abiflangmpinompi.yaml --target-platform win-64"
+description = "Build mumps-feedstock with variant win_64_module_abiflangmpinompi directly (without setup scripts)"
+[feature.build.tasks."debug-win_64_module_abiflangmpinompi"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/win_64_module_abiflangmpinompi.yaml --target-platform win-64"
+description = "Debug mumps-feedstock with variant win_64_module_abiflangmpinompi directly (without setup scripts)"
+[feature.build.tasks."inspect-win_64_module_abiflangmpinompi"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/win_64_module_abiflangmpinompi.yaml"
+description = "List contents of mumps-feedstock packages built for variant win_64_module_abiflangmpinompi"
+[feature.build.tasks."build-win_64_module_abiifxmpiimpi"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/win_64_module_abiifxmpiimpi.yaml --target-platform win-64"
+description = "Build mumps-feedstock with variant win_64_module_abiifxmpiimpi directly (without setup scripts)"
+[feature.build.tasks."debug-win_64_module_abiifxmpiimpi"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/win_64_module_abiifxmpiimpi.yaml --target-platform win-64"
+description = "Debug mumps-feedstock with variant win_64_module_abiifxmpiimpi directly (without setup scripts)"
+[feature.build.tasks."inspect-win_64_module_abiifxmpiimpi"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/win_64_module_abiifxmpiimpi.yaml"
+description = "List contents of mumps-feedstock packages built for variant win_64_module_abiifxmpiimpi"
+[feature.build.tasks."build-win_64_module_abiifxmpinompi"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/win_64_module_abiifxmpinompi.yaml --target-platform win-64"
+description = "Build mumps-feedstock with variant win_64_module_abiifxmpinompi directly (without setup scripts)"
+[feature.build.tasks."debug-win_64_module_abiifxmpinompi"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/win_64_module_abiifxmpinompi.yaml --target-platform win-64"
+description = "Debug mumps-feedstock with variant win_64_module_abiifxmpinompi directly (without setup scripts)"
+[feature.build.tasks."inspect-win_64_module_abiifxmpinompi"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/win_64_module_abiifxmpinompi.yaml"
+description = "List contents of mumps-feedstock packages built for variant win_64_module_abiifxmpinompi"
 
 [environments]
 build = ["build"]
