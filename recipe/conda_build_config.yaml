@@ -2,6 +2,8 @@ mpi:
   - nompi
   - mpich  # [not win]
   - openmpi  # [not win]
+  # Windows MPI is Intel MPI, built only for the ifx ABI (see skip in recipe.yaml)
+  - impi  # [win]
 
 scotch_intsize:
   - "32"

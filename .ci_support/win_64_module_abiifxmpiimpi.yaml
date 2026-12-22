@@ -9,25 +9,33 @@ channel_sources:
 channel_targets:
 - conda-forge main
 fortran_compiler:
-- flang
+- ifx
 fortran_compiler_version:
-- '21'
+- 2025.*
+impi_devel:
+- 2021.19.0
 libblas:
-- 3.9.* *netlib
+- 3.9.* *mkl
 liblapack:
-- 3.9.* *netlib
+- 3.9.* *mkl
+libptscotch:
+- 7.0.18
+libscotch:
+- 7.0.18
+metis:
+- 5.1.0
 mkl_devel:
 - '2026'
 module_abi:
-- flang
+- ifx
 mpi:
-- nompi
+- impi
 mpich:
 - '5'
 openmpi:
 - '5'
 scotch_intsize:
-- '32'
+- '64'
 target_platform:
 - win-64
 zip_keys:
