@@ -314,8 +314,11 @@ outputs:
         - libscotch * int${{ scotch_intsize }}_*
         - libscotch
       run:
-        - if: not win
+        - if: win
           then:
+            # libifcoremd, libmmd and svml_dispmd; ifx_win-64 has no run_exports
+            - intel-fortran-rt >=2025.3
+          else:
             - ${{ pin_subpackage('mumps-include', exact=True) }}
       run_exports:
         - ${{ pin_subpackage('mumps-mpi', upper_bound='x.x.x') }}
@@ -360,6 +363,18 @@ outputs:
                 - cmumps_struc.h
                 - zmumps_c.h
                 - zmumps_struc.h
+      # Without a compiler in the environment, so that a missing runtime
+      # dependency is not hidden by the one the compiler brings along.
+      - if: win
+        then:
+          script:
+            - python test-load-dlls.py
+          files:
+            recipe:
+              - test-load-dlls.py
+          requirements:
+            run:
+              - python
       # Solves on 2 ranks: every ordering, a 64-bit-INTEGER Fortran caller, and
       # the bundled examples. See run_test-mpi.bat.
       - if: win
