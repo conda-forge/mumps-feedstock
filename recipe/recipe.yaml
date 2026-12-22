@@ -2,7 +2,8 @@ schema_version: 1
 
 context:
   version: "5.8.2"
-  build_num: 1
+  # keep above 3: builds 0-3 of 5.8.2 are already published
+  build_num: 4
 
 recipe:
   name: mumps
@@ -259,7 +260,9 @@ outputs:
   - package:
       name: mumps-mpi
     build:
-      skip: mpi == 'nompi'
+      # Windows: Intel MPI with ifx only. MKL provides ScaLAPACK/BLACS there;
+      # conda-forge has no win-64 ScaLAPACK to pair with flang.
+      skip: mpi == 'nompi' or (win and module_abi != 'ifx')
       script: build-mumps
       string: ${{ module_abi }}_h${{ hash }}_${{ build_num }}
       # Keep flang the default on Windows. The ifx variant carries the same
@@ -275,7 +278,13 @@ outputs:
         - ${{ compiler('fortran') }}
         - ${{ compiler('c') }}
         - ${{ stdlib('c') }}
-        - make
+        - if: win
+          then:
+            - cmake
+            - ninja
+            - m2-patch
+          else:
+            - make
         - if: osx
           then:
             - llvm-openmp
@@ -289,49 +298,103 @@ outputs:
       host:
         - libblas
         - liblapack
-        - ${{ mpi }}
+        - if: win
+          then:
+            # impi-devel run-exports impi_rt pinned to x.x.x, so the version has
+            # to be the globally pinned one that libptscotch and hdf5 use too.
+            - impi-devel
+            # ScaLAPACK and BLACS (mkl_scalapack_lp64, mkl_blacs_lp64)
+            - mkl-devel
+          else:
+            - ${{ mpi }}
+            - parmetis
+            - scalapack
         - metis
-        - parmetis
         - libptscotch
         - libscotch * int${{ scotch_intsize }}_*
-        - scalapack
         - libscotch
       run:
-        - ${{ pin_subpackage('mumps-include', exact=True) }}
+        - if: not win
+          then:
+            - ${{ pin_subpackage('mumps-include', exact=True) }}
       run_exports:
         - ${{ pin_subpackage('mumps-mpi', upper_bound='x.x.x') }}
       run_constraints:
         - libopenblas * *openmp*
+        # The Windows libraries have no _seq suffix, so both packages own
+        # Library/bin/dmumps.dll etc.
+        - if: win
+          then:
+            - mumps-seq <0a0
     tests:
       - package_contents:
           files:
-            - lib/pkgconfig/smumps.pc
-            - lib/pkgconfig/dmumps.pc
-            - lib/pkgconfig/cmumps.pc
-            - lib/pkgconfig/zmumps.pc
+            - if: win
+              then:
+                - Library/lib/mumps_common.lib
+                - Library/lib/pord.lib
+              else:
+                - lib/pkgconfig/smumps.pc
+                - lib/pkgconfig/dmumps.pc
+                - lib/pkgconfig/cmumps.pc
+                - lib/pkgconfig/zmumps.pc
           lib:
-            - mumps_common
-            - pord
+            - if: not win
+              then:
+                - mumps_common
+                - pord
             - smumps
             - dmumps
             - cmumps
             - zmumps
-      - script:
-          file: run_test-mpi
-        files:
-          source:
-            - examples/
-        requirements:
-          run:
-            - ${{ compiler("c") }}
-            - ${{ compiler("fortran") }}
-            - make
-            - pkg-config
+          include:
+            - if: win
+              then:
+                - mumps_compat.h
+                - mumps_int_def.h
+                - smumps_c.h
+                - smumps_struc.h
+                - dmumps_c.h
+                - dmumps_struc.h
+                - cmumps_c.h
+                - cmumps_struc.h
+                - zmumps_c.h
+                - zmumps_struc.h
+      # Solves on 2 ranks: every ordering, a 64-bit-INTEGER Fortran caller, and
+      # the bundled examples. See run_test-mpi.bat.
+      - if: win
+        then:
+          script: run_test-mpi
+          files:
+            source:
+              - examples/
+            recipe:
+              - test_mpi_i8.F90
+              - test_mpi_orderings.F90
+          requirements:
+            run:
+              - ${{ compiler("c") }}
+              - ${{ stdlib("c") }}
+              - ${{ compiler("fortran") }}
+              - impi-devel
+      - if: not win
+        then:
+          script:
+            file: run_test-mpi
+          files:
+            source:
+              - examples/
+          requirements:
+            run:
+              - ${{ compiler("c") }}
+              - ${{ compiler("fortran") }}
+              - make
+              - pkg-config
 
   - package:
       name: mumps-mpi-fortran-devel
     build:
-      skip: mpi == 'nompi'
+      skip: mpi == 'nompi' or (win and module_abi != 'ifx')
       string: ${{ module_abi }}_h${{ hash }}_${{ build_num }}
       variant:
         # scotch_intsize is irrelevant to the ABI marker itself, but keeping it
